@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAPACITY CONNECT</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #234b36;
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+header p {
+    margin-top: 6px;
+}
+
+.layout {
+    display: flex;
+    height: calc(100vh - 140px);
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 220px;
+    height: 100%;
+    background: #263b50;
+    color: white;
+    padding: 18px 12px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.sidebar h3 {
+    margin: 8px 10px 18px;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    background: none;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    margin-bottom: 4px;
+    font-size: 15px;
+}
+
+.sidebar button.active {
+    background: #405a73;
+}
+
+.main {
+    flex: 1;
+    height: 100%;
+    padding: 22px;
+    min-width: 0;
+    overflow-y: auto;
+}
+
+footer {
+    background: #263238;
+    color: white;
+    padding: 14px;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: #263b50;
+    margin-bottom: 12px;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.stat {
+    background: #e9eee9;
+    padding: 16px;
+    border-left: 4px solid #234b36;
+    min-width: 150px;
+    flex: 1;
+}
+
+.stat h2 {
+    color: #234b36;
+    margin-bottom: 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 9px;
+    margin: 6px 0 13px;
+    border: 1px solid #aaa;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+button.action {
+    background: #234b36;
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    cursor: pointer;
+    margin: 4px 3px 4px 0;
+}
+
+button.danger {
+    background: #a52b2b;
+}
+
+button.secondary {
+    background: #263b50;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    min-width: 520px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 9px;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #263b50;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f1f1f1;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    font-size: 12px;
+    background: #e5e5e5;
+    color: #333;
+}
+
+.completed {
+    background: #d9f2df;
+    color: #17652c;
+}
+
+.pending {
+    background: #fff0cf;
+    color: #855900;
+}
+
+.not-started {
+    background: #eee;
+    color: #555;
+}
+
+.progress {
+    height: 9px;
+    background: #ddd;
+    margin: 8px 0;
+}
+
+.progress div {
+    height: 100%;
+    background: #168344;
+}
+
+.course-card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 13px;
+    background: white;
+}
+
+.course-card h3 {
+    margin-bottom: 8px;
+}
+
+.small {
+    color: #666;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.login-container {
+    max-width: 430px;
+    margin: 30px auto;
+}
+
+.login-container .card {
+    padding: 25px;
+}
+
+.welcome {
+    margin-bottom: 18px;
+}
+
+.module-row {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.module-row label {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.module-row input {
+    width: auto;
+    margin: 0;
+}
+
+.section-title {
+    margin: 18px 0 10px;
+    color: #263b50;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        display: block;
+        height: calc(100vh - 140px);
+        overflow-y: auto;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .sidebar button {
+        width: auto;
+        display: inline-block;
+        padding: 9px;
+    }
+
+    .main {
+        padding: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CAPACITY CONNECT</h1>
+    <p>Training and Capacity Building Management Platform</p>
+</header>
+
+<div id="loginPage" class="login-container">
+    <div class="card">
+        <h2 style="color:#243B55;text-align:center;">Welcome Back</h2>
+        <p style="text-align:center;margin:10px 0 20px;">
+            Login to your account
+        </p>
+
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="Enter email">
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password">
+
+        <label>Select Role</label>
+        <select id="loginRole">
+            <option value="Student">Student</option>
+            <option value="Trainer">Trainer</option>
+            <option value="Admin">Admin</option>
+        </select>
+
+        <button class="action" style="width:100%;padding:13px;"
+                onclick="login()">LOGIN</button>
+
+        <hr style="margin:20px 0;border:0;border-top:1px solid #ddd;">
+
+        <h3>New Student / Trainer?</h3>
+        <button class="action secondary" style="width:100%;"
+                onclick="showRegister()">Create Account</button>
+    </div>
+</div>
+
+<div id="registerPage" class="login-container hidden">
+    <div class="card">
+        <h2 style="color:#243B55;">Create Account</h2>
+
+        <label>Full Name</label>
+        <input id="regName" placeholder="Enter your name">
+
+        <label>Email</label>
+        <input id="regEmail" type="email" placeholder="Enter email">
+
+        <label>Phone Number</label>
+        <input id="regPhone" placeholder="Enter phone number">
+
+        <label>Department</label>
+        <input id="regDepartment" placeholder="Enter department">
+
+        <label>Register As</label>
+        <select id="regRole">
+            <option value="Student">Student</option>
+            <option value="Trainer">Trainer</option>
+        </select>
+
+        <label>Password</label>
+        <input id="regPassword" type="password" placeholder="Create password">
+
+        <button class="action" onclick="register()">REGISTER</button>
+        <button class="action secondary" onclick="showLogin()">BACK TO LOGIN</button>
+    </div>
+</div>
+
+<div id="app" class="hidden">
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h3>CAPACITY CONNECT</h3>
+            <div id="userLabel" style="padding:10px;font-size:13px;"></div>
+            <div id="navigation"></div>
+            <button onclick="logout()">Logout</button>
+        </aside>
+
+        <main class="main">
+            <div class="welcome">
+                <h2 id="pageHeading">Dashboard</h2>
+                <p id="pageDescription" class="small"></p>
+            </div>
+            <div id="content"></div>
+        </main>
+
+    </div>
+</div>
+
+<footer>
+    <p>CAPACITY CONNECT | Training and Capacity Building Platform</p>
+</footer>
+
+<script>
+
+const DB_KEY = "capacityConnectDatabaseV3";
+
+let db = JSON.parse(localStorage.getItem(DB_KEY) || "null");
+let currentUser = null;
+let currentPage = "dashboard";
+
+function saveDB() {
+    localStorage.setItem(DB_KEY, JSON.stringify(db));
+}
+
+function uid(prefix) {
+    return prefix + "_" + Date.now() + "_" +
+           Math.random().toString(36).slice(2, 7);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[ch]);
+}
+
+function seedDatabase() {
+    const trainers = [];
+    const students = [];
+    const courses = [];
+
+    const trainerNames = [
+        "Trainer1", "Trainer2", "Trainer",
+        "Trainer4", "Trainer5", "Trainer6",
+        "Trainer7", "Trainer8", "Trainer9",
+        "Trainer10"
+    ];
+
+    for (let i = 0; i < trainerNames.length; i++) {
+        trainers.push({
+            id: "trainer_" + (i + 1),
+            name: trainerNames[i],
+            email: "trainer" + (i + 1) + "@demo.com",
+            password: "1234",
+            phone: "90000000" + String(i + 1).padStart(2, "0"),
+            department: "Training Department",
+            role: "Trainer"
+        });
+    }
+
+    const courseNames = [
+        "Web Development",
+        "C Programming",
+        "Python Programming",
+        "Database Management",
+        "Data Structures",
+        "Artificial Intelligence"
+    ];
+
+    const courseDescriptions = [
+        "Learn HTML, CSS and JavaScript fundamentals.",
+        "Understand C programming concepts and problem solving.",
+        "Learn Python syntax, functions and applications.",
+        "Understand database concepts and SQL queries.",
+        "Learn arrays, stacks, queues and linked lists.",
+        "Introduction to artificial intelligence and its applications."
+    ];
+
+    const moduleNames = [
+        ["HTML Basics", "CSS Fundamentals", "JavaScript Basics", "Mini Project"],
+        ["Introduction to C", "Operators and Conditions", "Loops and Arrays", "Functions"],
+        ["Python Basics", "Data Types", "Functions", "Mini Project"],
+        ["Database Basics", "SQL Commands", "Joins", "Mini Project"],
+        ["Arrays", "Linked Lists", "Stacks and Queues", "Trees"],
+        ["AI Basics", "Machine Learning", "Neural Networks", "Applications"]
+    ];
+
+    for (let i = 0; i < 6; i++) {
+        courses.push({
+            id: "course_" + (i + 1),
+            name: courseNames[i],
+            description: courseDescriptions[i],
+            trainerId: trainers[i % trainers.length].id,
+            modules: moduleNames[i].map((name, j) => ({
+                id: "module_" + (i + 1) + "_" + (j + 1),
+                name
+            }))
+        });
+    }
+
+    const studentsList = [];
+
+    for (let i = 1; i <= 120; i++) {
+        studentsList.push({
+            id: "student_" + i,
+            name: "Demo Student " + i,
+            email: "student" + i + "@demo.com",
+            password: "1234",
+            phone: "800000" + String(i).padStart(5, "0"),
+            department: "Computer Science",
+            role: "Student"
+        });
+    }
+
+    const allUsers = [...trainers, ...studentsList];
+
+    const enrollments = [];
+    const progress = {};
+
+    studentsList.forEach((student, index) => {
+        const primaryCourse = courses[index % courses.length];
+
+        enrollments.push({
+            studentId: student.id,
+            courseId: primaryCourse.id
+        });
+
+        // Some students are enrolled in an additional course.
+        if (index % 3 === 0) {
+            const secondCourse = courses[(index + 1) % courses.length];
+            enrollments.push({
+                studentId: student.id,
+                courseId: secondCourse.id
+            });
+        }
+
+        // 50% Completed, 30% In Progress, 20% Yet to Start.
+        const group = index < 60 ? "completed" :
+                      index < 96 ? "inprogress" : "notstarted";
+
+        courses.forEach(course => {
+            const isEnrolled = enrollments.some(e =>
+                e.studentId === student.id &&
+                e.courseId === course.id
+            );
+
+            if (!isEnrolled) return;
+
+            progress[student.id + "_" + course.id] =
+                course.modules.map((module, moduleIndex) => {
+                    if (group === "completed") return true;
+                    if (group === "notstarted") return false;
+                    return moduleIndex < 2;
+                });
+        });
+    });
+
+    const trainerProgress = {};
+
+    trainers.forEach((trainer, index) => {
+        const assigned = courses.filter(c => c.trainerId === trainer.id);
+
+        assigned.forEach(course => {
+            trainerProgress[trainer.id + "_" + course.id] =
+                course.modules.map((m, moduleIndex) =>
+                    moduleIndex < (index % 5) ? true : false
+                );
+        });
+    });
+
+    return {
+        users: allUsers,
+        courses,
+        enrollments,
+        progress,
+        trainerProgress,
+        assignments: [],
+        submissions: [],
+        feedback: []
+    };
+}
+
+if (!db) {
+    db = seedDatabase();
+    saveDB();
+}
+
+
+
+function getUser(id) {
+    return db.users.find(u => u.id === id);
+}
+
+function getCourse(id) {
+    return db.courses.find(c => c.id === id);
+}
+
+function getTrainer(course) {
+    return getUser(course.trainerId);
+}
+
+function isEnrolled(studentId, courseId) {
+    return db.enrollments.some(e =>
+        e.studentId === studentId && e.courseId === courseId
+    );
+}
+
+function enrollStudent(studentId, courseId) {
+    if (!isEnrolled(studentId, courseId)) {
+        db.enrollments.push({ studentId, courseId });
+        db.progress[studentId + "_" + courseId] =
+            getCourse(courseId).modules.map(() => false);
+        saveDB();
+    }
+}
+
+function courseProgress(userId, courseId, type = "student") {
+    const course = getCourse(courseId);
+    if (!course) return [];
+
+    const key = userId + "_" + courseId;
+
+    if (type === "trainer") {
+        return db.trainerProgress[key] ||
+            course.modules.map(() => false);
+    }
+
+    return db.progress[key] || course.modules.map(() => false);
+}
+
+function completionPercent(values) {
+    if (!values || values.length === 0) return 0;
+    return Math.round(values.filter(Boolean).length / values.length * 100);
+}
+
+function progressStatus(values) {
+    const percent = completionPercent(values);
+
+    if (percent === 100) return "Completed";
+    if (percent === 0) return "Yet to Start";
+    return "In Progress";
+}
+
+function statusBadge(status) {
+    let cls = status === "Completed" ? "completed" :
+              status === "In Progress" ? "pending" : "not-started";
+
+    return `<span class="badge ${cls}">${escapeHTML(status)}</span>`;
+}
+
+function showLogin() {
+    document.getElementById("loginPage").classList.remove("hidden");
+    document.getElementById("registerPage").classList.add("hidden");
+    document.getElementById("app").classList.add("hidden");
+}
+
+function showRegister() {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("registerPage").classList.remove("hidden");
+}
+
+function login() {
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+    const role = document.getElementById("loginRole").value;
+
+    if (!email || !password) {
+        alert("Please enter your email and password.");
+        return;
+    }
+
+    let user = db.users.find(u =>
+        u.email.toLowerCase() === email &&
+        u.role === role &&
+        u.password === password
+    );
+
+    // Demo login: create a local demo account if it does not exist.
+    if (!user) {
+        if (role === "Admin") {
+            user = {
+                id: "admin_demo",
+                name: "Demo Administrator",
+                email,
+                password,
+                phone: "Not provided",
+                department: "Administration",
+                role: "Admin"
+            };
+        } else {
+            user = {
+                id: uid(role.toLowerCase()),
+                name: email.split("@")[0],
+                email,
+                password,
+                phone: "Not provided",
+                department: "Not provided",
+                role
+            };
+
+            db.users.push(user);
+            saveDB();
+        }
+    }
+
+    currentUser = user;
+
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("registerPage").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+
+    buildNavigation();
+    navigate("dashboard");
+}
+
+function register() {
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim().toLowerCase();
+    const phone = document.getElementById("regPhone").value.trim();
+    const department = document.getElementById("regDepartment").value.trim();
+    const role = document.getElementById("regRole").value;
+    const password = document.getElementById("regPassword").value;
+
+    if (!name || !email || !password) {
+        alert("Please fill in your name, email and password.");
+        return;
+    }
+
+    if (db.users.some(u => u.email.toLowerCase() === email && u.role === role)) {
+        alert("An account with this email and role already exists. Please login.");
+        return;
+    }
+
+    const user = {
+        id: uid(role.toLowerCase()),
+        name,
+        email,
+        phone,
+        department,
+        password,
+        role
+    };
+
+    db.users.push(user);
+
+    if (role === "Trainer") {
+        // Assign a new trainer to any course without an assigned trainer.
+        const unassigned = db.courses.find(c => !c.trainerId);
+        if (unassigned) unassigned.trainerId = user.id;
+    }
+
+    saveDB();
+    alert("Account created successfully. Please login.");
+    showLogin();
+}
+
+function logout() {
+    currentUser = null;
+    showLogin();
+}
+
+
+
+function buildNavigation() {
+    const nav = document.getElementById("navigation");
+    const role = currentUser.role;
+
+    document.getElementById("userLabel").innerHTML =
+        `<strong>${escapeHTML(currentUser.name)}</strong><br>${escapeHTML(role)}`;
+
+    let items = [];
+
+    if (role === "Admin") {
+        items = [
+            ["dashboard", "Dashboard"],
+            ["users", "Manage Users"],
+            ["courses", "Manage Courses"],
+            ["assignments", "Assignments"],
+            ["feedback", "Feedback"]
+        ];
+    } else if (role === "Trainer") {
+        items = [
+            ["dashboard", "Dashboard"],
+            ["mycourses", "My Courses"],
+            ["mystudents", "My Students"],
+            ["assignments", "Assignments"],
+            ["myprogress", "My Progress"],
+            ["feedback", "Feedback"]
+        ];
+    } else {
+        items = [
+            ["dashboard", "Dashboard"],
+            ["courses", "Browse Courses"],
+            ["mycourses", "My Courses"],
+            ["assignments", "Assignments"],
+            ["myprogress", "My Progress"],
+            ["feedback", "Feedback"]
+        ];
+    }
+
+    nav.innerHTML = items.map(([page, label]) =>
+        `<button id="nav_${page}" onclick="navigate('${page}')">${label}</button>`
+    ).join("");
+}
+
+function navigate(page) {
+    currentPage = page;
+
+    document.querySelectorAll(".sidebar button").forEach(b =>
+        b.classList.remove("active")
+    );
+
+    const active = document.getElementById("nav_" + page);
+    if (active) active.classList.add("active");
+
+    const titles = {
+        dashboard: "Dashboard",
+        users: "Manage Users",
+        courses: currentUser.role === "Admin" ? "Manage Courses" : "Browse Courses",
+        mycourses: "My Courses",
+        mystudents: "My Students",
+        assignments: "Assignments",
+        myprogress: "My Progress",
+        feedback: "Feedback"
+    };
+
+    document.getElementById("pageHeading").textContent =
+        titles[page] || "CAPACITY CONNECT";
+
+    document.getElementById("pageDescription").textContent =
+        "Manage your training activities and learning progress.";
+
+    renderPage();
+}
+
+
+
+function renderPage() {
+    const area = document.getElementById("content");
+
+    if (currentPage === "dashboard") renderDashboard(area);
+    else if (currentPage === "users") renderUsers(area);
+    else if (currentPage === "courses") renderCourses(area);
+    else if (currentPage === "mycourses") renderMyCourses(area);
+    else if (currentPage === "mystudents") renderMyStudents(area);
+    else if (currentPage === "assignments") renderAssignments(area);
+    else if (currentPage === "myprogress") renderMyProgress(area);
+    else if (currentPage === "feedback") renderFeedback(area);
+    else area.innerHTML = "<div class='card'>Page not found.</div>";
+}
+
+
+
+function renderDashboard(area) {
+    const role = currentUser.role;
+
+    if (role === "Admin") {
+        const students = db.users.filter(u => u.role === "Student");
+        const trainers = db.users.filter(u => u.role === "Trainer");
+
+        area.innerHTML = `
+            <div class="grid">
+                <div class="stat"><h2>${students.length}</h2>Students</div>
+                <div class="stat"><h2>${trainers.length}</h2>Trainers</div>
+                <div class="stat"><h2>${db.courses.length}</h2>Courses</div>
+                <div class="stat"><h2>${db.assignments.length}</h2>Assignments</div>
+            </div>
+
+            <div class="card">
+                <h3>Administrator Dashboard</h3>
+                <p>Manage students, trainers, courses, assignments and training activities.</p>
+                <p class="small">Select Manage Users to inspect individual student and trainer records.</p>
+            </div>
+
+            <div class="card">
+                <h3>Course Allocation</h3>
+                ${courseTable()}
+            </div>
+        `;
+    }
+
+    if (role === "Trainer") {
+        const courses = db.courses.filter(c => c.trainerId === currentUser.id);
+        const studentIds = [...new Set(
+            db.enrollments
+                .filter(e => courses.some(c => c.id === e.courseId))
+                .map(e => e.studentId)
+        )];
+
+        area.innerHTML = `
+            <div class="grid">
+                <div class="stat"><h2>${courses.length}</h2>Assigned Courses</div>
+                <div class="stat"><h2>${studentIds.length}</h2>Students</div>
+                <div class="stat"><h2>${db.assignments.filter(a => a.trainerId === currentUser.id).length}</h2>My Assignments</div>
+            </div>
+
+            <div class="card">
+                <h3>Welcome, ${escapeHTML(currentUser.name)}</h3>
+                <p>Manage your assigned courses, create assignments and monitor each student's progress.</p>
+                <button class="action" onclick="navigate('mycourses')">View My Courses</button>
+                <button class="action secondary" onclick="navigate('mystudents')">View Student Progress</button>
+            </div>
+        `;
+    }
+
+    if (role === "Student") {
+        const enrolled = db.enrollments.filter(e => e.studentId === currentUser.id);
+        const assignments = db.assignments.filter(a =>
+            enrolled.some(e => e.courseId === a.courseId)
+        );
+
+        area.innerHTML = `
+            <div class="grid">
+                <div class="stat"><h2>${enrolled.length}</h2>Enrolled Courses</div>
+                <div class="stat"><h2>${assignments.length}</h2>Available Assignments</div>
+                <div class="stat"><h2>${assignments.filter(a =>
+                    db.submissions.some(s => s.assignmentId === a.id &&
+                                             s.studentId === currentUser.id)
+                ).length}</h2>Submitted Assignments</div>
+            </div>
+
+            <div class="card">
+                <h3>Welcome, ${escapeHTML(currentUser.name)}</h3>
+                <p>Explore courses, learn modules, complete assignments and track your progress.</p>
+                <button class="action" onclick="navigate('courses')">Browse Courses</button>
+                <button class="action secondary" onclick="navigate('myprogress')">View My Progress</button>
+            </div>
+        `;
+    }
+}
+
+
+
+function courseTable() {
+    return `
+    <div class="table-wrap">
+    <table>
+        <tr><th>Course</th><th>Trainer</th><th>Students</th></tr>
+        ${db.courses.map(c => {
+            const trainer = getTrainer(c);
+            const count = db.enrollments.filter(e => e.courseId === c.id).length;
+            return `
+                <tr>
+                    <td>${escapeHTML(c.name)}</td>
+                    <td>${escapeHTML(trainer?.name || "Not assigned")}</td>
+                    <td>${count}</td>
+                </tr>`;
+        }).join("")}
+    </table>
+    </div>`;
+}
+
+function renderCourses(area) {
+    if (currentUser.role === "Admin") {
+        area.innerHTML = `
+            <div class="card">
+                <h3>Create New Course</h3>
+
+                <label>Course Name</label>
+                <input id="newCourseName" placeholder="Enter course name">
+
+                <label>Description</label>
+                <textarea id="newCourseDescription" placeholder="Course description"></textarea>
+
+                <label>Course Duration</label>
+                <input id="newCourseDuration" placeholder="Example: 3 months">
+
+                <label>Assign Trainer</label>
+                <select id="newCourseTrainer">
+                    ${db.users.filter(u => u.role === "Trainer").map(t =>
+                        `<option value="${t.id}">${escapeHTML(t.name)}</option>`
+                    ).join("")}
+                </select>
+
+                <label>Modules (one module per line)</label>
+                <textarea id="newCourseModules" placeholder="Module 1&#10;Module 2&#10;Module 3"></textarea>
+
+                <button class="action" onclick="createCourse()">Create Course</button>
+            </div>
+
+            <div class="card">
+                <h3>All Courses</h3>
+                ${courseTable()}
+            </div>
+
+            ${db.courses.map(c => `
+                <div class="course-card">
+                    <h3>${escapeHTML(c.name)}</h3>
+                    <p>${escapeHTML(c.description)}</p>
+                    <p class="small">Trainer: ${escapeHTML(getTrainer(c)?.name || "Not assigned")}</p>
+                    <p class="small">Duration: ${escapeHTML(c.duration || "Not specified")}</p>
+                    <button class="action danger" onclick="deleteCourse('${c.id}')">Delete Course</button>
+                </div>
+            `).join("")}
+        `;
+        return;
+    }
+
+    area.innerHTML = `
+        <div class="card">
+            <h3>Available Courses</h3>
+            <p>View the course details and assigned trainer. Enroll to access its modules and assignments.</p>
+        </div>
+
+        ${db.courses.map(c => {
+            const trainer = getTrainer(c);
+            const enrolled = isEnrolled(currentUser.id, c.id);
+
+            return `
+                <div class="course-card">
+                    <h3>${escapeHTML(c.name)}</h3>
+                    <p>${escapeHTML(c.description)}</p>
+                    <p class="small"><strong>Trainer:</strong> ${escapeHTML(trainer?.name || "Not assigned")}</p>
+                    <p class="small"><strong>Duration:</strong> ${escapeHTML(c.duration || "Not specified")}</p>
+                    <p class="small"><strong>Modules:</strong> ${c.modules.length}</p>
+                    <p class="small"><strong>Status:</strong> ${enrolled ? "Enrolled" : "Not Enrolled"}</p>
+
+                    <button class="action" onclick="viewCourse('${c.id}')">View Course</button>
+
+                    ${currentUser.role === "Student" ?
+                        enrolled
+                        ? `<button class="action secondary" disabled>Already Enrolled</button>`
+                        : `<button class="action" onclick="enroll('${c.id}')">Enroll Now</button>`
+                        : ""
+                    }
+                </div>
+            `;
+        }).join("")}
+    `;
+}
+
+function createCourse() {
+    const name = document.getElementById("newCourseName").value.trim();
+    const description = document.getElementById("newCourseDescription").value.trim();
+    const duration = document.getElementById("newCourseDuration").value.trim();
+    const trainerId = document.getElementById("newCourseTrainer").value;
+    const modules = document.getElementById("newCourseModules").value
+        .split("\n").map(s => s.trim()).filter(Boolean);
+
+    if (!name || !description || !duration || !trainerId || modules.length === 0) {
+        alert("Enter course name, description, duration, trainer and at least one module.");
+        return;
+    }
+
+    db.courses.push({
+        id: uid("course"),
+        name,
+        description,
+        duration,
+        trainerId,
+        modules: modules.map((name, i) => ({
+            id: uid("module"),
+            name
+        }))
+    });
+
+    saveDB();
+    alert("Course created successfully.");
+    renderPage();
+}
+
+function deleteCourse(id) {
+    if (!confirm("Delete this course and its related records?")) return;
+
+    db.courses = db.courses.filter(c => c.id !== id);
+    db.enrollments = db.enrollments.filter(e => e.courseId !== id);
+    db.assignments = db.assignments.filter(a => a.courseId !== id);
+    db.submissions = db.submissions.filter(s =>
+        db.assignments.some(a => a.id === s.assignmentId)
+    );
+
+    Object.keys(db.progress).forEach(key => {
+        if (key.endsWith("_" + id)) delete db.progress[key];
+    });
+
+    Object.keys(db.trainerProgress).forEach(key => {
+        if (key.endsWith("_" + id)) delete db.trainerProgress[key];
+    });
+
+    saveDB();
+    renderPage();
+}
+
+function enroll(courseId) {
+    enrollStudent(currentUser.id, courseId);
+    alert("You have successfully enrolled in this course.");
+    renderPage();
+}
+
+function viewCourse(courseId) {
+    const c = getCourse(courseId);
+    const trainer = getTrainer(c);
+    const enrolled = isEnrolled(currentUser.id, courseId);
+
+    let progress = currentUser.role === "Student"
+        ? courseProgress(currentUser.id, courseId)
+        : [];
+
+    let html = `
+        <div class="card">
+            <button class="action secondary" onclick="navigate('courses')">Back to Courses</button>
+            <h2 style="margin:15px 0;color:#243B55;">${escapeHTML(c.name)}</h2>
+            <p>${escapeHTML(c.description)}</p>
+            <p class="small"><strong>Trainer:</strong> ${escapeHTML(trainer?.name || "Not assigned")}</p>
+            <p class="small"><strong>Duration:</strong> ${escapeHTML(c.duration || "Not specified")}</p>
+            <p class="small"><strong>Total Modules:</strong> ${c.modules.length}</p>
+            ${currentUser.role === "Student" && !enrolled
+                ? `<button class="action" onclick="enroll('${c.id}')">Enroll Now</button>`
+                : ""}
+        </div>
+    `;
+
+    if (currentUser.role === "Student" && enrolled) {
+        html += `
+            <div class="card">
+                <h3>Course Modules</h3>
+                ${c.modules.map((m, i) => `
+                    <div class="module-row">
+                        <label>
+                            <input type="checkbox"
+                                ${progress[i] ? "checked" : ""}
+                                onchange="toggleModule('${c.id}',${i},this.checked)">
+                            ${escapeHTML(m.name)}
+                        </label>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+    } else {
+        html += `
+            <div class="card">
+                <h3>Course Modules</h3>
+                ${c.modules.map((m, i) =>
+                    `<div class="module-row">${i + 1}. ${escapeHTML(m.name)}</div>`
+                ).join("")}
+            </div>
+        `;
+    }
+
+    document.getElementById("content").innerHTML = html;
+    document.getElementById("pageHeading").textContent = c.name;
+}
+
+function toggleModule(courseId, index, checked) {
+    const key = currentUser.id + "_" + courseId;
+    if (!db.progress[key]) db.progress[key] = getCourse(courseId).modules.map(() => false);
+
+    db.progress[key][index] = checked;
+    saveDB();
+    viewCourse(courseId);
+}
+
+
+
+function renderMyCourses(area) {
+    if (currentUser.role === "Trainer") {
+        const courses = db.courses.filter(c => c.trainerId === currentUser.id);
+
+        area.innerHTML = courses.length ? courses.map(c => `
+            <div class="course-card">
+                <h3>${escapeHTML(c.name)}</h3>
+                <p>${escapeHTML(c.description)}</p>
+                <p class="small">Students: ${db.enrollments.filter(e => e.courseId === c.id).length}</p>
+                <button class="action" onclick="viewCourse('${c.id}')">View Modules</button>
+                <button class="action secondary" onclick="viewCourseStudents('${c.id}')">View Students</button>
+            </div>
+        `).join("") : "<div class='card'>No courses assigned to you.</div>";
+
+        return;
+    }
+
+    const enrolled = db.enrollments.filter(e => e.studentId === currentUser.id);
+
+    area.innerHTML = enrolled.length ? enrolled.map(e => {
+        const c = getCourse(e.courseId);
+        if (!c) return "";
+
+        const values = courseProgress(currentUser.id, c.id);
+
+        return `
+            <div class="course-card">
+                <h3>${escapeHTML(c.name)}</h3>
+                <p class="small">Trainer: ${escapeHTML(getTrainer(c)?.name || "Not assigned")}</p>
+                <p class="small">Duration: ${escapeHTML(c.duration || "Not specified")}</p>
+                <p>Progress: ${completionPercent(values)}%</p>
+                <div class="progress"><div style="width:${completionPercent(values)}%"></div></div>
+                ${statusBadge(progressStatus(values))}
+                <button class="action" onclick="viewCourse('${c.id}')">Open Course</button>
+            </div>
+        `;
+    }).join("") : `
+        <div class="card">
+            <h3>You have not enrolled in any course yet.</h3>
+            <button class="action" onclick="navigate('courses')">Browse Courses</button>
+        </div>
+    `;
+}
+
+
+
+function renderMyStudents(area) {
+    const courses = db.courses.filter(c => c.trainerId === currentUser.id);
+
+    if (!courses.length) {
+        area.innerHTML = "<div class='card'>No courses assigned.</div>";
+        return;
+    }
+
+    area.innerHTML = `
+        <div class="card">
+            <h3>Students in My Courses</h3>
+            <p>Choose a course to inspect every enrolled student's progress.</p>
+            <select id="studentCourseSelect" onchange="viewCourseStudents(this.value)">
+                ${courses.map(c =>
+                    `<option value="${c.id}">${escapeHTML(c.name)}</option>`
+                ).join("")}
+            </select>
+            <button class="action" onclick="viewCourseStudents(document.getElementById('studentCourseSelect').value)">View Progress</button>
+        </div>
+        <div id="studentProgressArea"></div>
+    `;
+
+    viewCourseStudents(courses[0].id);
+}
+
+function viewCourseStudents(courseId) {
+    const course = getCourse(courseId);
+
+    if (!course || course.trainerId !== currentUser.id) {
+        alert("This course is not assigned to you.");
+        return;
+    }
+
+    const enrolled = db.enrollments.filter(e => e.courseId === courseId);
+
+    const rows = enrolled.map(e => {
+        const student = getUser(e.studentId);
+        if (!student) return "";
+
+        const values = courseProgress(student.id, courseId);
+
+        return `
+            <tr>
+                <td>${escapeHTML(student.name)}</td>
+                <td>${escapeHTML(student.email)}</td>
+                <td>${completionPercent(values)}%</td>
+                <td>${statusBadge(progressStatus(values))}</td>
+                <td><button class="action" onclick="inspectStudent('${student.id}','${courseId}')">View Details</button></td>
+            </tr>
+        `;
+    }).join("");
+
+    const html = `
+        <div class="card">
+            <h3>${escapeHTML(course.name)} - Individual Progress</h3>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Student</th><th>Email</th><th>Progress</th>
+                        <th>Status</th><th>Action</th>
+                    </tr>
+                    ${rows || "<tr><td colspan='5'>No enrolled students.</td></tr>"}
+                </table>
+            </div>
+        </div>
+    `;
+
+    const target = document.getElementById("studentProgressArea");
+
+    if (target) target.innerHTML = html;
+    else {
+        document.getElementById("content").innerHTML = html;
+    }
+}
+
+function inspectStudent(studentId, courseId) {
+    const student = getUser(studentId);
+    const course = getCourse(courseId);
+    const values = courseProgress(studentId, courseId);
+
+    const assignments = db.assignments.filter(a => a.courseId === courseId);
+    const submissions = db.submissions.filter(s =>
+        s.studentId === studentId &&
+        assignments.some(a => a.id === s.assignmentId)
+    );
+
+    document.getElementById("content").innerHTML = `
+        <div class="card">
+            <button class="action secondary" onclick="viewCourseStudents('${courseId}')">Back</button>
+            <h3>Individual Student Details</h3>
+            <p><strong>Name:</strong> ${escapeHTML(student.name)}</p>
+            <p><strong>Email:</strong> ${escapeHTML(student.email)}</p>
+            <p><strong>Phone:</strong> ${escapeHTML(student.phone)}</p>
+            <p><strong>Department:</strong> ${escapeHTML(student.department)}</p>
+            <p><strong>Course:</strong> ${escapeHTML(course.name)}</p>
+            <p><strong>Progress:</strong> ${completionPercent(values)}%</p>
+            ${statusBadge(progressStatus(values))}
+        </div>
+
+        <div class="card">
+            <h3>Module Completion</h3>
+            ${course.modules.map((m, i) => `
+                <div class="module-row">
+                    ${escapeHTML(m.name)} -
+                    ${values[i] ? statusBadge("Completed") : statusBadge("Yet to Start")}
+                </div>
+            `).join("")}
+        </div>
+
+        <div class="card">
+            <h3>Assignment Submissions</h3>
+            ${assignments.map(a => {
+                const submission = submissions.find(s => s.assignmentId === a.id);
+                return `
+                    <div class="module-row">
+                        <strong>${escapeHTML(a.title)}</strong><br>
+                        ${submission
+                            ? `Submitted: ${escapeHTML(submission.answer)}`
+                            : "Not submitted yet"}
+                    </div>
+                `;
+            }).join("") || "No assignments for this course."}
+        </div>
+    `;
+
+    document.getElementById("pageHeading").textContent = "Student Details";
+}
+
+
+
+function renderAssignments(area) {
+    const role = currentUser.role;
+
+    if (role === "Trainer" || role === "Admin") {
+        const availableCourses = role === "Admin"
+            ? db.courses
+            : db.courses.filter(c => c.trainerId === currentUser.id);
+
+        area.innerHTML = `
+            <div class="card">
+                <h3>Create Assignment</h3>
+
+                <label>Select Course</label>
+                <select id="assignmentCourse">
+                    ${availableCourses.map(c =>
+                        `<option value="${c.id}">${escapeHTML(c.name)}</option>`
+                    ).join("")}
+                </select>
+
+                <label>Assignment Title</label>
+                <input id="assignmentTitle" placeholder="Enter assignment title">
+
+                <label>Instructions</label>
+                <textarea id="assignmentDescription" placeholder="Enter assignment instructions"></textarea>
+
+                <button class="action" onclick="createAssignment()">Create Assignment</button>
+            </div>
+        `;
+    }
+
+    let assignments = db.assignments;
+
+    if (role === "Trainer") {
+        assignments = assignments.filter(a =>
+            db.courses.some(c => c.id === a.courseId && c.trainerId === currentUser.id)
+        );
+    }
+
+    if (role === "Student") {
+        assignments = assignments.filter(a =>
+            isEnrolled(currentUser.id, a.courseId)
+        );
+    }
+
+    if (role === "Admin") {
+        assignments = db.assignments;
+    }
+
+    area.innerHTML += `
+        <div class="card">
+            <h3>${role === "Student" ? "Available Assignments" : "Assignment Management"}</h3>
+
+            ${assignments.length ? assignments.map(a => {
+                const course = getCourse(a.courseId);
+                const submission = db.submissions.find(s =>
+                    s.assignmentId === a.id &&
+                    s.studentId === currentUser.id
+                );
+
+                const count = db.submissions.filter(s =>
+                    s.assignmentId === a.id
+                ).length;
+
+                return `
+                    <div class="course-card">
+                        <h3>${escapeHTML(a.title)}</h3>
+                        <p>${escapeHTML(a.description)}</p>
+                        <p class="small">Course: ${escapeHTML(course?.name || "Deleted course")}</p>
+                        <p class="small">Created by: ${escapeHTML(getUser(a.trainerId)?.name || "Admin")}</p>
+
+                        ${role === "Student" ? `
+                            ${submission
+                                ? `<p>${statusBadge("Completed")} Submitted</p>
+                                   <p class="small">Your response: ${escapeHTML(submission.answer)}</p>`
+                                : `<textarea id="answer_${a.id}" placeholder="Enter your assignment answer"></textarea>
+                                   <button class="action" onclick="submitAssignment('${a.id}')">Submit Assignment</button>`
+                            }
+                        ` : `
+                            <p class="small">Submissions received: ${count}</p>
+                            <button class="action" onclick="viewSubmissions('${a.id}')">View Submissions</button>
+                            ${role === "Admin" || a.trainerId === currentUser.id
+                                ? `<button class="action danger" onclick="deleteAssignment('${a.id}')">Delete</button>`
+                                : ""}
+                        `}
+                    </div>
+                `;
+            }).join("") : "<p>No assignments available.</p>"}
+        </div>
+    `;
+}
+
+function createAssignment() {
+    const courseId = document.getElementById("assignmentCourse")?.value;
+    const title = document.getElementById("assignmentTitle")?.value.trim();
+    const description = document.getElementById("assignmentDescription")?.value.trim();
+
+    if (!courseId || !title || !description) {
+        alert("Please enter all assignment details.");
+        return;
+    }
+
+    const course = getCourse(courseId);
+
+    if (currentUser.role === "Trainer" &&
+        (!course || course.trainerId !== currentUser.id)) {
+        alert("You can only create assignments for your assigned courses.");
+        return;
+    }
+
+    db.assignments.push({
+        id: uid("assignment"),
+        courseId,
+        title,
+        description,
+        trainerId: currentUser.id,
+        createdAt: new Date().toLocaleDateString()
+    });
+
+    saveDB();
+    alert("Assignment created. Enrolled students can now view it.");
+    renderPage();
+}
+
+function submitAssignment(id) {
+    const answer = document.getElementById("answer_" + id)?.value.trim();
+
+    if (!answer) {
+        alert("Please enter your answer before submitting.");
+        return;
+    }
+
+    const assignment = db.assignments.find(a => a.id === id);
+
+    if (!assignment || !isEnrolled(currentUser.id, assignment.courseId)) {
+        alert("You must be enrolled in the course to submit this assignment.");
+        return;
+    }
+
+    const existing = db.submissions.find(s =>
+        s.assignmentId === id && s.studentId === currentUser.id
+    );
+
+    if (existing) {
+        existing.answer = answer;
+        existing.submittedAt = new Date().toLocaleString();
+    } else {
+        db.submissions.push({
+            id: uid("submission"),
+            assignmentId: id,
+            studentId: currentUser.id,
+            answer,
+            submittedAt: new Date().toLocaleString()
+        });
+    }
+
+    saveDB();
+    alert("Assignment submitted successfully.");
+    renderPage();
+}
+
+function viewSubmissions(assignmentId) {
+    const assignment = db.assignments.find(a => a.id === assignmentId);
+
+    if (!assignment) return;
+
+    if (currentUser.role === "Trainer") {
+        const course = getCourse(assignment.courseId);
+        if (!course || course.trainerId !== currentUser.id) {
+            alert("You do not have permission to view these submissions.");
+            return;
+        }
+    }
+
+    const enrolled = db.enrollments.filter(e =>
+        e.courseId === assignment.courseId
+    );
+
+    const rows = enrolled.map(e => {
+        const student = getUser(e.studentId);
+        const submission = db.submissions.find(s =>
+            s.assignmentId === assignmentId &&
+            s.studentId === e.studentId
+        );
+
+        return `
+            <tr>
+                <td>${escapeHTML(student?.name || "Unknown")}</td>
+                <td>${escapeHTML(student?.email || "")}</td>
+                <td>${submission ? "Submitted" : "Pending"}</td>
+                <td>${submission ? escapeHTML(submission.submittedAt) : "-"}</td>
+                <td>${submission ? escapeHTML(submission.answer) : "-"}</td>
+            </tr>
+        `;
+    }).join("");
+
+    document.getElementById("content").innerHTML = `
+        <div class="card">
+            <button class="action secondary" onclick="navigate('assignments')">Back</button>
+            <h3>Submissions: ${escapeHTML(assignment.title)}</h3>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Student</th><th>Email</th><th>Status</th><th>Date</th><th>Answer</th></tr>
+                    ${rows}
+                </table>
+            </div>
+        </div>
+    `;
+}
+
+function deleteAssignment(id) {
+    const assignment = db.assignments.find(a => a.id === id);
+    if (!assignment) return;
+
+    if (currentUser.role === "Trainer") {
+        const course = getCourse(assignment.courseId);
+        if (!course || course.trainerId !== currentUser.id) return;
+    }
+
+    if (!confirm("Delete this assignment and its submissions?")) return;
+
+    db.assignments = db.assignments.filter(a => a.id !== id);
+    db.submissions = db.submissions.filter(s => s.assignmentId !== id);
+
+    saveDB();
+    renderPage();
+}
+
+
+function renderMyProgress(area) {
+    if (currentUser.role === "Trainer") {
+        const courses = db.courses.filter(c => c.trainerId === currentUser.id);
+
+        area.innerHTML = `
+            <div class="card">
+                <h3>My Trainer Progress</h3>
+                <p>Your progress is based on completion of your own assigned training modules.</p>
+            </div>
+
+            ${courses.map(c => {
+                const values = courseProgress(currentUser.id, c.id, "trainer");
+
+                return `
+                    <div class="course-card">
+                        <h3>${escapeHTML(c.name)}</h3>
+                        <p>Completed Modules: ${values.filter(Boolean).length} / ${c.modules.length}</p>
+                        <p>Overall Progress: ${completionPercent(values)}%</p>
+                        <div class="progress"><div style="width:${completionPercent(values)}%"></div></div>
+                        ${statusBadge(progressStatus(values))}
+
+                        <h4 class="section-title">Module Completion</h4>
+                        ${c.modules.map((m, i) => `
+                            <div class="module-row">
+                                <label>
+                                    <input type="checkbox"
+                                        ${values[i] ? "checked" : ""}
+                                        onchange="toggleTrainerModule('${c.id}',${i},this.checked)">
+                                    ${escapeHTML(m.name)}
+                                </label>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+            }).join("") || "<div class='card'>No assigned courses.</div>"}
+        `;
+        return;
+    }
+
+    const enrolled = db.enrollments.filter(e => e.studentId === currentUser.id);
+
+    area.innerHTML = enrolled.length ? enrolled.map(e => {
+        const c = getCourse(e.courseId);
+        const values = courseProgress(currentUser.id, c.id);
+
+        return `
+            <div class="course-card">
+                <h3>${escapeHTML(c.name)}</h3>
+                <p>Trainer: ${escapeHTML(getTrainer(c)?.name || "Not assigned")}</p>
+                <p>Completed Modules: ${values.filter(Boolean).length} / ${values.length}</p>
+                <p>Progress: ${completionPercent(values)}%</p>
+                <div class="progress"><div style="width:${completionPercent(values)}%"></div></div>
+                ${statusBadge(progressStatus(values))}
+                <button class="action" onclick="viewCourse('${c.id}')">Update Module Progress</button>
+            </div>
+        `;
+    }).join("") : `
+        <div class="card">
+            <h3>No course progress available.</h3>
+            <button class="action" onclick="navigate('courses')">Browse Courses</button>
+        </div>
+    `;
+}
+
+function toggleTrainerModule(courseId, index, checked) {
+    const key = currentUser.id + "_" + courseId;
+    const course = getCourse(courseId);
+
+    if (!db.trainerProgress[key]) {
+        db.trainerProgress[key] = course.modules.map(() => false);
+    }
+
+    db.trainerProgress[key][index] = checked;
+    saveDB();
+    renderPage();
+}
+
+
+
+function renderUsers(area) {
+    const students = db.users.filter(u => u.role === "Student");
+    const trainers = db.users.filter(u => u.role === "Trainer");
+
+    area.innerHTML = `
+        <div class="grid">
+            <div class="stat"><h2>${students.length}</h2>Total Students</div>
+            <div class="stat"><h2>${trainers.length}</h2>Total Trainers</div>
+        </div>
+
+        <div class="card">
+            <h3>Add New User</h3>
+
+            <label>Full Name</label>
+            <input id="adminName" placeholder="Name">
+
+            <label>Email</label>
+            <input id="adminEmail" type="email" placeholder="Email">
+
+            <label>Phone</label>
+            <input id="adminPhone" placeholder="Phone">
+
+            <label>Department</label>
+            <input id="adminDepartment" placeholder="Department">
+
+            <label>Role</label>
+            <select id="adminRole">
+                <option>Student</option>
+                <option>Trainer</option>
+            </select>
+
+            <label>Password</label>
+            <input id="adminPassword" placeholder="Password">
+
+            <button class="action" onclick="adminAddUser()">Add User</button>
+        </div>
+
+        <div class="card">
+            <h3>All Students</h3>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Name</th><th>Email</th><th>Department</th><th>Action</th></tr>
+                    ${students.map(u => `
+                        <tr>
+                            <td>${escapeHTML(u.name)}</td>
+                            <td>${escapeHTML(u.email)}</td>
+                            <td>${escapeHTML(u.department)}</td>
+                            <td>
+                                <button class="action" onclick="adminViewUser('${u.id}')">View Details</button>
+                                <button class="action danger" onclick="adminDeleteUser('${u.id}')">Delete</button>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>All Trainers</h3>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Name</th><th>Email</th><th>Department</th><th>Action</th></tr>
+                    ${trainers.map(u => `
+                        <tr>
+                            <td>${escapeHTML(u.name)}</td>
+                            <td>${escapeHTML(u.email)}</td>
+                            <td>${escapeHTML(u.department)}</td>
+                            <td>
+                                <button class="action" onclick="adminViewUser('${u.id}')">View Details</button>
+                                <button class="action danger" onclick="adminDeleteUser('${u.id}')">Delete</button>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </table>
+            </div>
+        </div>
+    `;
+}
+
+function adminAddUser() {
+    const name = document.getElementById("adminName").value.trim();
+    const email = document.getElementById("adminEmail").value.trim().toLowerCase();
+    const phone = document.getElementById("adminPhone").value.trim();
+    const department = document.getElementById("adminDepartment").value.trim();
+    const role = document.getElementById("adminRole").value;
+    const password = document.getElementById("adminPassword").value;
+
+    if (!name || !email || !password) {
+        alert("Name, email and password are required.");
+        return;
+    }
+
+    if (db.users.some(u => u.email.toLowerCase() === email && u.role === role)) {
+        alert("This user already exists.");
+        return;
+    }
+
+    db.users.push({
+        id: uid(role.toLowerCase()),
+        name, email, phone, department, role, password
+    });
+
+    saveDB();
+    alert("User added successfully.");
+    renderPage();
+}
+
+function adminViewUser(userId) {
+    const user = getUser(userId);
+    if (!user) return;
+
+    let html = `
+        <div class="card">
+            <button class="action secondary" onclick="navigate('users')">Back to Users</button>
+            <h3>Individual ${escapeHTML(user.role)} Details</h3>
+            <p><strong>Name:</strong> ${escapeHTML(user.name)}</p>
+            <p><strong>Email:</strong> ${escapeHTML(user.email)}</p>
+            <p><strong>Phone:</strong> ${escapeHTML(user.phone)}</p>
+            <p><strong>Department:</strong> ${escapeHTML(user.department)}</p>
+            <p><strong>Role:</strong> ${escapeHTML(user.role)}</p>
+        </div>
+    `;
+
+    if (user.role === "Student") {
+        const enrolled = db.enrollments.filter(e => e.studentId === userId);
+
+        html += `
+            <div class="card">
+                <h3>Student Course Progress</h3>
+                ${enrolled.map(e => {
+                    const c = getCourse(e.courseId);
+                    if (!c) return "";
+
+                    const values = courseProgress(userId, c.id);
+
+                    return `
+                        <div class="course-card">
+                            <h3>${escapeHTML(c.name)}</h3>
+                            <p>Trainer: ${escapeHTML(getTrainer(c)?.name || "Not assigned")}</p>
+                            <p>Progress: ${completionPercent(values)}%</p>
+                            ${statusBadge(progressStatus(values))}
+                            ${c.modules.map((m, i) => `
+                                <div class="module-row">
+                                    ${escapeHTML(m.name)} -
+                                    ${values[i] ? statusBadge("Completed") : statusBadge("Yet to Start")}
+                                </div>
+                            `).join("")}
+                        </div>
+                    `;
+                }).join("") || "<p>No courses enrolled.</p>"}
+            </div>
+        `;
+
+        const submissions = db.submissions.filter(s => s.studentId === userId);
+
+        html += `
+            <div class="card">
+                <h3>Assignment Submissions</h3>
+                ${submissions.map(s => {
+                    const a = db.assignments.find(a => a.id === s.assignmentId);
+                    return a ? `
+                        <div class="module-row">
+                            <strong>${escapeHTML(a.title)}</strong><br>
+                            ${escapeHTML(s.answer)}
+                        </div>
+                    ` : "";
+                }).join("") || "No submissions yet."}
+            </div>
+        `;
+    }
+
+    if (user.role === "Trainer") {
+        const courses = db.courses.filter(c => c.trainerId === userId);
+
+        html += `
+            <div class="card">
+                <h3>Assigned Courses and Trainer Progress</h3>
+                ${courses.map(c => {
+                    const values = courseProgress(userId, c.id, "trainer");
+
+                    return `
+                        <div class="course-card">
+                            <h3>${escapeHTML(c.name)}</h3>
+                            <p>Students: ${db.enrollments.filter(e => e.courseId === c.id).length}</p>
+                            <p>Trainer Module Progress: ${completionPercent(values)}%</p>
+                            ${statusBadge(progressStatus(values))}
+                            ${c.modules.map((m, i) => `
+                                <div class="module-row">
+                                    ${escapeHTML(m.name)} -
+                                    ${values[i] ? statusBadge("Completed") : statusBadge("Yet to Start")}
+                                </div>
+                            `).join("")}
+                        </div>
+                    `;
+                }).join("") || "No assigned courses."}
+            </div>
+        `;
+    }
+
+    document.getElementById("content").innerHTML = html;
+    document.getElementById("pageHeading").textContent = "User Details";
+}
+
+function adminDeleteUser(id) {
+    const user = getUser(id);
+    if (!user) return;
+
+    if (!confirm("Delete " + user.name + "?")) return;
+
+    db.users = db.users.filter(u => u.id !== id);
+
+    if (user.role === "Student") {
+        db.enrollments = db.enrollments.filter(e => e.studentId !== id);
+        db.submissions = db.submissions.filter(s => s.studentId !== id);
+
+        Object.keys(db.progress).forEach(key => {
+            if (key.startsWith(id + "_")) delete db.progress[key];
+        });
+    }
+
+    if (user.role === "Trainer") {
+        db.courses.forEach(c => {
+            if (c.trainerId === id) c.trainerId = "";
+        });
+
+        db.assignments.forEach(a => {
+            if (a.trainerId === id) a.trainerId = "";
+        });
+
+        Object.keys(db.trainerProgress).forEach(key => {
+            if (key.startsWith(id + "_")) delete db.trainerProgress[key];
+        });
+    }
+
+    saveDB();
+    renderPage();
+}
+
+
+
+function renderFeedback(area) {
+    if (currentUser.role !== "Admin") {
+        area.innerHTML = `
+            <div class="card">
+                <h3>Send Feedback</h3>
+
+                <label>Feedback Category</label>
+                <select id="feedbackCategory">
+                    <option>Course</option>
+                    <option>Trainer</option>
+                    <option>Platform</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Your Feedback</label>
+                <textarea id="feedbackMessage" placeholder="Write your feedback"></textarea>
+
+                <button class="action" onclick="sendFeedback()">Submit Feedback</button>
+            </div>
+
+            <div class="card">
+                <h3>My Previous Feedback</h3>
+                ${db.feedback.filter(f => f.userId === currentUser.id).map(f => `
+                    <div class="module-row">
+                        <strong>${escapeHTML(f.category)}</strong><br>
+                        ${escapeHTML(f.message)}
+                        <p class="small">${escapeHTML(f.date)}</p>
+                    </div>
+                `).join("") || "No feedback submitted."}
+            </div>
+        `;
+        return;
+    }
+
+    area.innerHTML = `
+        <div class="card">
+            <h3>All User Feedback</h3>
+            ${db.feedback.map(f => `
+                <div class="course-card">
+                    <strong>${escapeHTML(getUser(f.userId)?.name || "Unknown User")}</strong>
+                    <p class="small">${escapeHTML(f.category)} | ${escapeHTML(f.date)}</p>
+                    <p>${escapeHTML(f.message)}</p>
+                </div>
+            `).join("") || "No feedback received yet."}
+        </div>
+    `;
+}
+
+function sendFeedback() {
+    const category = document.getElementById("feedbackCategory").value;
+    const message = document.getElementById("feedbackMessage").value.trim();
+
+    if (!message) {
+        alert("Please enter your feedback.");
+        return;
+    }
+
+    db.feedback.push({
+        id: uid("feedback"),
+        userId: currentUser.id,
+        category,
+        message,
+        date: new Date().toLocaleString()
+    });
+
+    saveDB();
+    alert("Feedback submitted successfully.");
+    renderPage();
+}
+
+
+if (!db.trainerProgress) db.trainerProgress = {};
+if (!db.progress) db.progress = {};
+if (!db.enrollments) db.enrollments = [];
+if (!db.assignments) db.assignments = [];
+if (!db.submissions) db.submissions = [];
+if (!db.feedback) db.feedback = [];
+
+saveDB();
+
+</script>
+
+</body>
+</html>
+
+
